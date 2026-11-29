@@ -184,9 +184,11 @@
       grid-template-columns: repeat(6, 1fr);
       gap: 1.5rem;
     }
-    /* rij 1: OCG en Sjoepapkes, gecentreerd; rij 2: Draw Master, Tucket, 3AD */
+    /* rij 1: OCG en Sjoepapkes; rij 2: Draw Master en Tucket; rij 3: 3AD — alles gecentreerd */
     .side-grid > .side-card { grid-column: span 2; }
-    .side-grid > .side-card:nth-child(1) { grid-column: 2 / span 2; }
+    .side-grid > .side-card:nth-child(1),
+    .side-grid > .side-card:nth-child(3) { grid-column: 2 / span 2; }
+    .side-grid > .side-card:nth-child(5) { grid-column: 3 / span 2; }
     .side-card {
       background: var(--white);
       border-radius: var(--radius);
@@ -321,7 +323,7 @@
       .hero-logo { height: 100px; }
       .brands-main { grid-template-columns: minmax(0, 1fr); }
       .side-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-      .side-grid > .side-card, .side-grid > .side-card:nth-child(1) { grid-column: auto; }
+      .side-grid > .side-card, .side-grid > .side-card:nth-child(n) { grid-column: auto; }
       .nav-links { display: none; }
       section { padding: 3.5rem 1.5rem; }
     }
