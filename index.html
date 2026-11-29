@@ -184,9 +184,9 @@
       grid-template-columns: repeat(6, 1fr);
       gap: 1.5rem;
     }
-    /* rij 1: drie apps; rij 2: de twee nevenprojecten, gecentreerd */
+    /* rij 1: OCG en Sjoepapkes, gecentreerd; rij 2: Draw Master, Tucket, 3AD */
     .side-grid > .side-card { grid-column: span 2; }
-    .side-grid > .side-card.is-paused:nth-child(4) { grid-column: 2 / span 2; }
+    .side-grid > .side-card:nth-child(1) { grid-column: 2 / span 2; }
     .side-card {
       background: var(--white);
       border-radius: var(--radius);
@@ -321,7 +321,7 @@
       .hero-logo { height: 100px; }
       .brands-main { grid-template-columns: minmax(0, 1fr); }
       .side-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-      .side-grid > .side-card, .side-grid > .side-card.is-paused:nth-child(4) { grid-column: auto; }
+      .side-grid > .side-card, .side-grid > .side-card:nth-child(1) { grid-column: auto; }
       .nav-links { display: none; }
       section { padding: 3.5rem 1.5rem; }
     }
@@ -411,6 +411,33 @@
       </div>
 
       <div class="side-grid">
+        <!-- OCG -->
+        <div class="side-card fade-up">
+          <img src="OCGAppLogo.png" alt="OCG" class="side-card-logo">
+          <div class="side-card-name">OCG</div>
+          <span class="badge-dev" data-i18n="ocg_badge">In Development</span>
+          <div class="side-card-tag" data-i18n="ocg_tag">Open Cycling Group</div>
+          <p data-i18n="ocg_desc">Finding people to ride with shouldn't be harder than the ride itself. A platform for open group rides — coming soon, once we stop cycling long enough to finish building it.</p>
+        </div>
+
+        <!-- Sjoepapkes -->
+        <div class="side-card fade-up is-comeback">
+          <div class="side-card-banner" data-i18n="comeback_badge">Coming back</div>
+          <img src="sjoepapkes.png" alt="Sjoepapkes" class="side-card-logo">
+          <div class="side-card-name">Sjoepapkes</div>
+          <div class="side-card-tag" data-i18n="sjoepapkes_tag">Bike Accessories</div>
+          <p data-i18n="sjoepapkes_desc">Born from a love of cycling and an inability to leave well enough alone. Unique accessories for riders who believe their bike deserves a personality too.</p>
+          <div class="side-card-foot">
+            <p class="side-card-note" data-i18n="comeback_note">After an inspiring weekend we are picking up the thread again. We will be back online as soon as possible.</p>
+            <div class="side-card-links">
+              <a href="sjoepapkes.html" class="side-card-link" data-i18n-skip>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                <span data-i18n="comeback_more">Read more</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <!-- Draw Master -->
         <div class="side-card fade-up">
           <img src="DrawMasterAppLogo.png" alt="Draw Master" class="side-card-logo">
@@ -447,15 +474,6 @@
           </div>
         </div>
 
-        <!-- OCG -->
-        <div class="side-card fade-up">
-          <img src="OCGAppLogo.png" alt="OCG" class="side-card-logo">
-          <div class="side-card-name">OCG</div>
-          <span class="badge-dev" data-i18n="ocg_badge">In Development</span>
-          <div class="side-card-tag" data-i18n="ocg_tag">Open Cycling Group</div>
-          <p data-i18n="ocg_desc">Finding people to ride with shouldn't be harder than the ride itself. A platform for open group rides — coming soon, once we stop cycling long enough to finish building it.</p>
-        </div>
-
         <!-- 3AD -->
         <div class="side-card fade-up is-paused">
           <div class="side-card-banner" data-i18n="paused_badge">On Hold</div>
@@ -469,24 +487,6 @@
               <a href="3ad.html" class="side-card-link" data-i18n-skip>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
                 <span data-i18n="paused_more">Read the full story</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sjoepapkes -->
-        <div class="side-card fade-up is-comeback">
-          <div class="side-card-banner" data-i18n="comeback_badge">Coming back</div>
-          <img src="sjoepapkes.png" alt="Sjoepapkes" class="side-card-logo">
-          <div class="side-card-name">Sjoepapkes</div>
-          <div class="side-card-tag" data-i18n="sjoepapkes_tag">Bike Accessories</div>
-          <p data-i18n="sjoepapkes_desc">Born from a love of cycling and an inability to leave well enough alone. Unique accessories for riders who believe their bike deserves a personality too.</p>
-          <div class="side-card-foot">
-            <p class="side-card-note" data-i18n="comeback_note">After an inspiring weekend we are picking up the thread again. We will be back online as soon as possible.</p>
-            <div class="side-card-links">
-              <a href="sjoepapkes.html" class="side-card-link" data-i18n-skip>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-                <span data-i18n="comeback_more">Read more</span>
               </a>
             </div>
           </div>
