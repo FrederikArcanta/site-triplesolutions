@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3AD &amp; Sjoepapkes — On Hold | Triple Solutions</title>
+  <title>3AD & Sjoepapkes | Triple Solutions</title>
   <meta name="description" content="Why 3AD and Sjoepapkes are currently on hold following the new EU packaging legislation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,6 +226,18 @@
       .block { padding: 1.5rem; }
       .nav-back span { display: none; }
     }
+
+    /* COMEBACK — groen i.p.v. rood */
+    :root { --green: #1E8A4C; --green-dark: #166B3A; --green-soft: #EFF8F2; }
+    .status-pill.is-green, .brand-tile-flag.is-green { background: linear-gradient(135deg, #2FA463, #1E8A4C); }
+    .brand-tile.is-live img { filter: none; opacity: 1; }
+    .brand-tile.is-live a { color: var(--green); }
+    .brand-tile.is-live a:hover { color: var(--green-dark); }
+    .block.is-green { border-left-color: var(--green); }
+    .closing.is-green { background: var(--green-soft); border-color: rgba(30, 138, 76, 0.2); }
+    .closing.is-green p, .closing.is-green a { color: var(--green); }
+    .closing.is-green a { border-bottom-color: rgba(30, 138, 76, 0.3); }
+    .closing.is-green a:hover { border-bottom-color: var(--green); }
   </style>
 </head>
 <body>
@@ -246,72 +258,37 @@
     </div>
   </nav>
 
+
   <!-- HEADER -->
   <header class="page-header">
-    <span class="status-pill" data-i18n="pill">On Hold</span>
-    <h1 data-i18n="title">3AD and Sjoepapkes are on hold</h1>
-    <p data-i18n="intro">Two side projects we loved building. Here is what changed, what it means, and what happens next.</p>
+    <h1 data-i18n="title">3AD and Sjoepapkes</h1>
+    <p data-i18n="intro">Each project now has its own page. Choose the one you are looking for.</p>
   </header>
 
   <section>
     <div class="container">
-
-      <!-- BRANDS -->
       <div class="brand-row">
         <div class="brand-tile fade-up">
-          <div class="brand-tile-flag" data-i18n="pill">On Hold</div>
+          <div class="brand-tile-flag" data-i18n="flag_3ad">On Hold</div>
           <img src="logo_std.png" alt="3AD">
           <div class="brand-tile-name">3AD</div>
           <div class="brand-tile-tag" data-i18n="tag_3ad">Printshop</div>
-          <a href="mailto:info@3ad.be">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-            <span>info@3ad.be</span>
+          <a href="3ad.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            <span data-i18n="more">Read more</span>
           </a>
         </div>
-        <div class="brand-tile fade-up">
-          <div class="brand-tile-flag" data-i18n="pill">On Hold</div>
+        <div class="brand-tile is-live fade-up">
+          <div class="brand-tile-flag is-green" data-i18n="flag_sjoep">Coming back</div>
           <img src="sjoepapkes.png" alt="Sjoepapkes">
           <div class="brand-tile-name">Sjoepapkes</div>
           <div class="brand-tile-tag" data-i18n="tag_sjoep">Bike Accessories</div>
-          <a href="mailto:info@sjoepapkes.be">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-            <span>info@sjoepapkes.be</span>
+          <a href="sjoepapkes.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            <span data-i18n="more">Read more</span>
           </a>
         </div>
       </div>
-
-      <!-- BLOCKS -->
-      <div class="blocks">
-        <div class="block fade-up">
-          <h2 data-i18n="b1_title">What changed</h2>
-          <p data-i18n="b1_body">The new EU packaging legislation introduces registration, reporting and contribution obligations for everyone placing packaged goods on the market. The rules apply regardless of how small the volume is.</p>
-        </div>
-
-        <div class="block fade-up">
-          <h2 data-i18n="b2_title">Why that weighs heavily on us</h2>
-          <p data-i18n="b2_body">3AD and Sjoepapkes are hobby projects. They exist because we enjoy making things, not because there is a business case behind them. The administrative and financial burden that comes with the new rules simply does not match what these projects bring in. We are therefore closing both web shops so no further costs keep running.</p>
-        </div>
-
-        <div class="block fade-up">
-          <h2 data-i18n="b3_title">What we are doing now</h2>
-          <p data-i18n="b3_body">We are continuing our research. We are mapping out exactly what the legislation requires, what compliance would cost, and whether a workable form exists to carry on. That work is ongoing.</p>
-        </div>
-
-        <div class="block is-red fade-up">
-          <h2 data-i18n="b4_title">Will they come back?</h2>
-          <p data-i18n="b4_body">Honestly, we do not know. Both projects are on hold and we cannot promise a restart. If we find a form that works, we will say so here.</p>
-        </div>
-      </div>
-
-      <!-- CLOSING -->
-      <div class="closing fade-up">
-        <p data-i18n="closing">Questions about an order or something we made for you? We are still here.</p>
-        <div class="closing-links">
-          <a href="mailto:info@3ad.be">info@3ad.be</a>
-          <a href="mailto:info@sjoepapkes.be">info@sjoepapkes.be</a>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -342,56 +319,35 @@
     const translations = {
       en: {
         nav_back: 'Back to Triple Solutions',
-        pill: 'On Hold',
-        title: '3AD and Sjoepapkes are on hold',
-        intro: 'Two side projects we loved building. Here is what changed, what it means, and what happens next.',
+        title: '3AD and Sjoepapkes',
+        intro: 'Each project now has its own page. Choose the one you are looking for.',
+        flag_3ad: 'On Hold',
+        flag_sjoep: 'Coming back',
         tag_3ad: 'Printshop',
         tag_sjoep: 'Bike Accessories',
-        b1_title: 'What changed',
-        b1_body: 'The new EU packaging legislation introduces registration, reporting and contribution obligations for everyone placing packaged goods on the market. The rules apply regardless of how small the volume is.',
-        b2_title: 'Why that weighs heavily on us',
-        b2_body: '3AD and Sjoepapkes are hobby projects. They exist because we enjoy making things, not because there is a business case behind them. The administrative and financial burden that comes with the new rules simply does not match what these projects bring in. We are therefore closing both web shops so no further costs keep running.',
-        b3_title: 'What we are doing now',
-        b3_body: 'We are continuing our research. We are mapping out exactly what the legislation requires, what compliance would cost, and whether a workable form exists to carry on. That work is ongoing.',
-        b4_title: 'Will they come back?',
-        b4_body: 'Honestly, we do not know. Both projects are on hold and we cannot promise a restart. If we find a form that works, we will say so here.',
-        closing: 'Questions about an order or something we made for you? We are still here.',
+        more: 'Read more',
         footer_copy: '&copy; 2026 Triple Solutions. All rights reserved.'
       },
       nl: {
         nav_back: 'Terug naar Triple Solutions',
-        pill: 'Stopgezet',
-        title: '3AD en Sjoepapkes zijn stopgezet',
-        intro: 'Twee nevenprojecten die we met plezier hebben opgebouwd. Dit is wat er veranderd is, wat dat betekent en hoe het verder gaat.',
+        title: '3AD en Sjoepapkes',
+        intro: 'Elk project heeft nu een eigen pagina. Kies het project dat je zoekt.',
+        flag_3ad: 'Stopgezet',
+        flag_sjoep: 'Komt terug',
         tag_3ad: 'Drukkerij',
         tag_sjoep: 'Fietsaccessoires',
-        b1_title: 'Wat er veranderd is',
-        b1_body: 'De nieuwe Europese verpakkingswetgeving voert registratie-, rapporterings- en bijdrageverplichtingen in voor iedereen die verpakte goederen op de markt brengt. Die regels gelden ongeacht hoe klein het volume is.',
-        b2_title: 'Waarom dat voor ons zwaar weegt',
-        b2_body: '3AD en Sjoepapkes zijn hobbyprojecten. Ze bestaan omdat we graag dingen maken, niet omdat er een businesscase achter zit. De administratieve en financiële last die bij de nieuwe regels komt kijken, staat eenvoudigweg niet in verhouding tot wat deze projecten opbrengen. We sluiten daarom beide webshops, zodat er geen verdere kosten blijven lopen.',
-        b3_title: 'Wat we nu doen',
-        b3_body: 'We zetten ons onderzoek verder. We brengen in kaart wat de wetgeving precies vraagt, wat naleving zou kosten en of er een werkbare vorm bestaat om verder te gaan. Dat werk loopt.',
-        b4_title: 'Komen ze terug?',
-        b4_body: 'Eerlijk: dat weten we niet. Beide projecten zijn stopgezet en we kunnen geen herstart beloven. Vinden we een vorm die werkt, dan laten we het hier weten.',
-        closing: 'Vragen over een bestelling of over iets dat we voor je gemaakt hebben? We zijn er nog.',
+        more: 'Lees meer',
         footer_copy: '&copy; 2026 Triple Solutions. Alle rechten voorbehouden.'
       },
       fr: {
         nav_back: 'Retour à Triple Solutions',
-        pill: 'En Pause',
-        title: '3AD et Sjoepapkes sont en pause',
-        intro: 'Deux projets annexes que nous avons pris plaisir à construire. Voici ce qui a changé, ce que cela signifie et ce qui va suivre.',
+        title: '3AD et Sjoepapkes',
+        intro: 'Chaque projet a désormais sa propre page. Choisissez celui que vous cherchez.',
+        flag_3ad: 'En Pause',
+        flag_sjoep: 'Le retour',
         tag_3ad: 'Imprimerie',
         tag_sjoep: 'Accessoires Vélo',
-        b1_title: 'Ce qui a changé',
-        b1_body: 'La nouvelle législation européenne sur les emballages introduit des obligations d\'enregistrement, de déclaration et de contribution pour quiconque met des produits emballés sur le marché. Ces règles s\'appliquent quel que soit le volume, même le plus petit.',
-        b2_title: 'Pourquoi cela pèse lourd pour nous',
-        b2_body: '3AD et Sjoepapkes sont des projets passion. Ils existent parce que nous aimons créer, pas parce qu\'il y a un business case derrière. La charge administrative et financière liée aux nouvelles règles n\'est tout simplement pas proportionnée à ce que ces projets rapportent. Nous fermons donc les deux boutiques en ligne afin de ne pas laisser courir de frais supplémentaires.',
-        b3_title: 'Ce que nous faisons maintenant',
-        b3_body: 'Nous poursuivons nos recherches. Nous identifions ce que la législation exige précisément, ce que la conformité coûterait et s\'il existe une forme viable pour continuer. Ce travail est en cours.',
-        b4_title: 'Reviendront-ils ?',
-        b4_body: 'Honnêtement, nous ne le savons pas. Les deux projets sont en pause et nous ne pouvons pas promettre une reprise. Si nous trouvons une forme viable, nous le dirons ici.',
-        closing: 'Des questions sur une commande ou sur quelque chose que nous avons réalisé pour vous ? Nous sommes toujours là.',
+        more: 'En savoir plus',
         footer_copy: '&copy; 2026 Triple Solutions. Tous droits réservés.'
       }
     };
