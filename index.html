@@ -148,6 +148,13 @@
       pointer-events: none;
     }
     .brand-x svg { width: 52px; height: auto; }
+    /* Spiegeling rond het ×: tekst weg van het midden, logo's aan de buitenkant */
+    @media (min-width: 901px) {
+      .brand-card.is-left { padding-right: 3.5rem; }
+      .brand-card.is-right { padding-left: 3.5rem; text-align: right; }
+      .brand-card.is-right .brand-card-header { flex-direction: row-reverse; }
+      .brand-card.is-right .brand-card-link { align-self: flex-end; }
+    }
     .brand-card {
       background: var(--white);
       border-radius: var(--radius);
@@ -396,7 +403,7 @@
 
       <div class="brands-main">
         <!-- The Catering Consultant -->
-        <div class="brand-card fade-up">
+        <div class="brand-card is-left fade-up">
           <div class="brand-card-header">
             <img src="tcc_short_600px.png" alt="The Catering Consultant" class="brand-card-logo">
             <div>
@@ -417,7 +424,7 @@
         </div>
 
         <!-- Arcanta -->
-        <div class="brand-card fade-up">
+        <div class="brand-card is-right fade-up">
           <div class="brand-card-header">
             <img src="basis logo NB.png" alt="Arcanta" class="brand-card-logo">
             <div>
