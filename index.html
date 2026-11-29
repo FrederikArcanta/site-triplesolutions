@@ -128,10 +128,26 @@
     /* BRAND CARDS — Main */
     .brands-main {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
       margin-bottom: 2rem;
+      position: relative;
     }
+    /* Het ×-merk (brandkit: x-separator) tussen TCC en Arcanta, half over de kaarten */
+    .brand-x {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      width: 88px; height: 88px;
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .brand-x svg { width: 52px; height: auto; }
     .brand-card {
       background: var(--white);
       border-radius: var(--radius);
@@ -318,10 +334,21 @@
     .fade-up.visible { opacity: 1; transform: translateY(0); }
 
     /* RESPONSIVE */
+    @media (max-width: 900px) {
+      /* flex i.p.v. grid: negatieve marges trekken de volgende kaart mee omhoog */
+      .brands-main { display: flex; flex-direction: column; }
+      /* kaarten onder elkaar: het × als tegel tussen beide, half over elke kaart */
+      .brand-x {
+        position: relative; left: auto; top: auto; transform: none;
+        align-self: center;
+        width: 72px; height: 72px; border-radius: 18px;
+        margin: -52px 0;
+      }
+      .brand-x svg { width: 42px; }
+    }
     @media (max-width: 768px) {
       .hero { padding: 8rem 1.5rem 4rem; }
       .hero-logo { height: 100px; }
-      .brands-main { grid-template-columns: minmax(0, 1fr); }
       .side-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
       .side-grid > .side-card, .side-grid > .side-card:nth-child(n) { grid-column: auto; }
       .nav-links { display: none; }
@@ -382,6 +409,11 @@
             <span>thecateringconsultant.be</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
           </a>
+        </div>
+
+        <!-- ×-merk -->
+        <div class="brand-x" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 19 26 22"><rect x="18.5" y="20" width="3" height="20" rx="1.5" fill="#1B2E4A"/><rect x="38.5" y="20" width="3" height="20" rx="1.5" fill="#1B2E4A"/><path d="M26.5 26.5 L33.5 33.5 M33.5 26.5 L26.5 33.5" stroke="#c48a3f" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
         </div>
 
         <!-- Arcanta -->
