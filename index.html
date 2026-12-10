@@ -199,6 +199,26 @@
       transition: transform 0.2s;
     }
 
+    /* served — product van Arcanta, smalle balk onder TCC × Arcanta (huisstijl served: #0E5961) */
+    .served-strip {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2.5rem;
+      background: #0E5961; color: #fff; border-radius: var(--radius);
+      padding: 1.75rem 2.5rem; text-decoration: none; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .served-strip:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .served-strip-logo { height: 64px; width: auto; display: block; }
+    .served-strip-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.35rem; }
+    .served-strip-title { font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: #fff; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+    .served-strip-text { font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.92); }
+    .served-strip-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: #fff; white-space: nowrap; transition: gap 0.2s; }
+    .served-strip:hover .served-strip-link { gap: 0.75rem; }
+    .served-strip-link svg { width: 16px; height: 16px; }
+    @media (max-width: 768px) {
+      .served-strip { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+      .served-strip-logo { height: 52px; }
+    }
+
     /* SIDE PROJECTS */
     .side-projects-section { background: var(--bg-alt); }
 
@@ -439,6 +459,20 @@
           </a>
         </div>
       </div>
+
+      <!-- served — product van Arcanta -->
+      <a class="served-strip fade-up" href="https://www.arcanta.io/en/served" data-href-en="https://www.arcanta.io/en/served" data-href-nl="https://www.arcanta.io/nl/served" data-href-fr="https://www.arcanta.io/fr/served" target="_blank" rel="noopener">
+        <img src="served-lockup.png" alt="served by Arcanta" class="served-strip-logo">
+        <div>
+          <div class="served-strip-label" data-i18n="served_label">A product by Arcanta</div>
+          <div class="served-strip-title" data-i18n="served_title">Lost tickets, tables left waiting, a kitchen in chaos. Solved at the tap of a button.</div>
+          <div class="served-strip-text" data-i18n="served_desc">The club's food festival, from envelope to dessert: one web app for reception, ordering at the table, kitchen and hall.</div>
+        </div>
+        <span class="served-strip-link">
+          <span data-i18n="served_cta">More about served</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -591,6 +625,10 @@
         tcc_desc: 'Independent consulting for catering in captive environments. From data analysis and concept design to full operational management — we guide organisations towards a catering experience that works.',
         arcanta_tagline: 'Data & Software Solutions',
         arcanta_desc: 'Custom data platforms and analytics tools that turn operational complexity into clear insights. From interactive dashboards to automated reporting — built for professionals who rely on data to decide.',
+        served_label: 'A product by Arcanta',
+        served_title: 'Lost tickets, tables left waiting, a kitchen in chaos. Solved at the tap of a button.',
+        served_desc: 'The club\'s food festival, from envelope to dessert: one web app for reception, ordering at the table, kitchen and hall.',
+        served_cta: 'More about served',
         ventures_label: 'Ventures & Side Projects',
         ventures_title: 'What else we\'re building',
         ventures_subtitle: 'What happens when we can\'t sleep, have too much energy, and our heads are running wild with ideas.',
@@ -632,6 +670,10 @@
         tcc_desc: 'Onafhankelijk advies voor catering in captive omgevingen. Van data-analyse en conceptontwerp tot volledig operationeel beheer — wij begeleiden organisaties naar een cateringervaring die werkt.',
         arcanta_tagline: 'Data- & Softwareoplossingen',
         arcanta_desc: 'Dataplatformen en analysetools op maat die operationele complexiteit vertalen naar heldere inzichten. Van interactieve dashboards tot geautomatiseerde rapportage — gebouwd voor professionals die beslissen op basis van data.',
+        served_label: 'Een product van Arcanta',
+        served_title: 'Bonnetjes kwijt, wachtende tafels, een keuken in paniek. Opgelost met één tik.',
+        served_desc: 'Het eetfestijn van de vereniging, van envelop tot dessert: één webapp voor ontvangst, bestellen aan tafel, keuken en zaal.',
+        served_cta: 'Meer over served',
         ventures_label: 'Ventures & Nevenprojecten',
         ventures_title: 'Wat we nog meer bouwen',
         ventures_subtitle: 'Wat er gebeurt als we niet kunnen slapen, te veel energie hebben en ons hoofd op hol is geslagen met ideeën.',
@@ -673,6 +715,10 @@
         tcc_desc: 'Conseil indépendant pour la restauration en environnements captifs. De l\'analyse des données à la conception de concepts jusqu\'à la gestion opérationnelle complète — nous guidons les organisations vers une expérience catering qui fonctionne.',
         arcanta_tagline: 'Solutions Data & Logicielles',
         arcanta_desc: 'Plateformes de données et outils d\'analyse sur mesure qui transforment la complexité opérationnelle en insights clairs. Des tableaux de bord interactifs aux rapports automatisés — conçus pour les professionnels qui décident sur base de données.',
+        served_label: 'Un produit Arcanta',
+        served_title: 'Des bons perdus, des tables qui attendent, une cuisine débordée. Réglé d\'un seul geste.',
+        served_desc: 'Le repas de l\'association, de l\'enveloppe au dessert : une application web pour l\'accueil, la commande à table, la cuisine et la salle.',
+        served_cta: 'En savoir plus sur served',
         ventures_label: 'Ventures & Projets Annexes',
         ventures_title: 'Ce que nous construisons aussi',
         ventures_subtitle: 'Ce qui se passe quand on ne dort pas, qu\'on a trop d\'énergie et que notre tête déborde d\'idées.',
@@ -717,6 +763,9 @@
             el.textContent = t[key];
           }
         }
+      });
+      document.querySelectorAll('[data-href-' + lang + ']').forEach(el => {
+        el.setAttribute('href', el.getAttribute('data-href-' + lang));
       });
       document.documentElement.lang = lang === 'en' ? 'en' : lang === 'nl' ? 'nl' : 'fr';
     }
