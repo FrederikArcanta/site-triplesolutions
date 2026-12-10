@@ -10,39 +10,52 @@
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+    /* Huisstijl volgens het brandbook (30/9/2026) en de stijlregels typografie en kleur (10/12/2026):
+       navy als merkkleur, oker als enige accent, inkt in de navytoon, cream als achtergrond.
+       Groen alleen nog in het logo en als status. */
     :root {
-      --blue: #2B5DA6;
-      --blue-light: #4A7BC4;
-      --blue-dark: #1E4278;
+      --navy: #1B2E4A;
+      --navy-500: #3B5274;
+      --navy-deep: #142338;
+      --gold: #C48A3F;        /* accent: lijnen, ×, focus */
+      --gold-300: #DDB77C;    /* oker op donker */
+      --gold-50: #FBF6EE;
+      --gold-200: #EBD2A9;
+      --gold-700: #8A5F28;    /* oker als tekst op licht (5,1:1) */
+      --blue: var(--gold-700);      /* oude naam: alles wat klikbaar is */
+      --blue-light: var(--gold);
+      --blue-dark: #6E4B1F;
       --green: #5BA34B;
       --green-light: #7BBF6B;
-      --bg: #FAFBFC;
-      --bg-alt: #F0F2F5;
-      --bg-dark: #1A1D24;
-      --text: #2C3E50;
-      --text-light: #6B7B8D;
+      --bg: #F7F4EF;
+      --bg-alt: #EFEAE0;
+      --bg-dark: #0E1726;
+      --text: #0E1726;        /* inkt: titels */
+      --text-2: #2A3447;      /* lopende tekst */
+      --text-light: #566173;  /* ondergeschikt (5,7:1) */
       --white: #FFFFFF;
       --radius: 14px;
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
-      --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.10);
+      --shadow: 0 4px 24px rgba(27, 46, 74, 0.08);
+      --shadow-lg: 0 12px 48px rgba(27, 46, 74, 0.12);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
+      color: var(--text-2);
       background: var(--bg);
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
     /* NAV */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(250, 251, 252, 0.92);
+      background: rgba(247, 244, 239, 0.92);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid #E2DDD3;
       transition: box-shadow 0.3s;
     }
     nav.scrolled { box-shadow: var(--shadow); }
@@ -55,21 +68,22 @@
     .nav-logo { height: 50px; }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a {
-      text-decoration: none; color: var(--text-light);
-      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; color: var(--text-2);
+      font-size: 1rem; font-weight: 600;
+      text-underline-offset: 6px; text-decoration-thickness: 2px;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover { color: var(--text); text-decoration-line: underline; text-decoration-color: var(--gold); }
 
     .lang-switch { display: flex; gap: 4px; }
     .lang-switch button {
       background: none; border: 1.5px solid transparent; cursor: pointer;
-      font-size: 0.8rem; font-weight: 600; padding: 4px 10px;
+      font-size: 0.875rem; font-weight: 600; padding: 4px 10px;
       border-radius: 6px; color: var(--text-light);
       transition: all 0.2s;
     }
     .lang-switch button.active {
-      border-color: var(--blue); color: var(--blue); background: rgba(43, 93, 166, 0.06);
+      border-color: var(--gold); color: var(--gold-700); background: var(--gold-50);
     }
     .lang-switch button:hover:not(.active) { color: var(--text); }
 
@@ -85,25 +99,31 @@
       position: absolute; bottom: 0; left: 0; right: 0;
       height: 120px;
       background: linear-gradient(to bottom, transparent, var(--bg));
+      pointer-events: none;
     }
+    /* De overgang onderaan mag de tekst niet vervagen. */
+    .hero > * { position: relative; z-index: 1; }
     .hero-logo {
       height: 150px;
       margin-bottom: 1.5rem;
     }
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
       color: var(--text);
       margin-bottom: 1rem;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
-    .hero h1 span { color: var(--blue); }
+    .hero h1 span { color: var(--gold-700); }
     .hero p {
-      font-size: 1.15rem;
-      color: var(--text-light);
+      font-size: 1.125rem;
+      color: var(--text-2);
       max-width: 600px;
       margin: 0 auto;
-      line-height: 1.8;
+      line-height: 1.6;
+      text-wrap: pretty;
     }
 
     /* SECTIONS */
@@ -111,17 +131,18 @@
     .container { max-width: 1140px; margin: 0 auto; }
 
     .section-label {
-      font-size: 0.75rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 3px;
-      color: var(--blue); margin-bottom: 0.75rem;
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--gold-700); margin-bottom: 0.75rem;
     }
     .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700; color: var(--text);
+      font-size: clamp(1.875rem, 3vw, 2.25rem);
+      font-weight: 700; color: var(--text); line-height: 1.15;
+      letter-spacing: -0.02em; text-wrap: balance;
       margin-bottom: 1rem;
     }
     .section-subtitle {
-      font-size: 1.05rem; color: var(--text-light);
+      font-size: 1.125rem; color: var(--text-2); text-wrap: pretty;
       max-width: 600px; margin-bottom: 3rem;
     }
 
@@ -177,20 +198,20 @@
       flex-shrink: 0;
     }
     .brand-card-name {
-      font-size: 1.3rem; font-weight: 700; color: var(--text);
+      font-size: 1.25rem; font-weight: 700; color: var(--text);
     }
     .brand-card-tagline {
-      font-size: 0.85rem; color: var(--text-light); font-weight: 500;
+      font-size: 0.875rem; color: var(--text-light); font-weight: 600;
     }
     .brand-card p {
-      font-size: 0.95rem; color: var(--text-light);
-      line-height: 1.8; flex: 1;
+      font-size: 1rem; color: var(--text-2);
+      line-height: 1.6; flex: 1; text-wrap: pretty;
       margin-bottom: 1.5rem;
     }
     .brand-card-link {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.9rem; font-weight: 600;
-      color: var(--blue); text-decoration: none;
+      font-size: 1rem; font-weight: 600;
+      color: var(--gold-700); text-decoration: none;
       transition: gap 0.2s;
     }
     .brand-card-link:hover { gap: 0.75rem; }
@@ -208,10 +229,10 @@
     }
     .served-strip:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     .served-strip-logo { height: 64px; width: auto; display: block; }
-    .served-strip-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.35rem; }
-    .served-strip-title { font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: #fff; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
-    .served-strip-text { font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.92); }
-    .served-strip-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: #fff; white-space: nowrap; transition: gap 0.2s; }
+    .served-strip-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.35rem; }
+    .served-strip-title { font-size: 1.25rem; font-weight: 700; text-wrap: balance; line-height: 1.35; color: #fff; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+    .served-strip-text { font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.92); }
+    .served-strip-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; color: #fff; white-space: nowrap; transition: gap 0.2s; }
     .served-strip:hover .served-strip-link { gap: 0.75rem; }
     .served-strip-link svg { width: 16px; height: 16px; }
     @media (max-width: 768px) {
@@ -344,9 +365,10 @@
       filter: brightness(0) invert(1);
       opacity: 0.7;
     }
-    footer p { font-size: 0.85rem; line-height: 1.8; }
+    footer p { font-size: 0.875rem; line-height: 1.6; }
     footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
-    footer a:hover { color: #fff; }
+    footer a:hover { color: var(--gold-300); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .footer-divider {
       width: 40px; height: 1px;
       background: rgba(255,255,255,0.15);
