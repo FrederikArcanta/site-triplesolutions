@@ -252,6 +252,8 @@
       margin-bottom: 1rem;
       object-fit: contain;
     }
+    /* App-iconen: afgeronde hoeken zoals op iOS */
+    .side-card-logo.is-app { width: 56px; border-radius: 22.5%; }
     .side-card-name {
       font-size: 1.05rem; font-weight: 700;
       color: var(--text); margin-bottom: 0.25rem;
@@ -488,7 +490,7 @@
       <div class="side-grid">
         <!-- OCG -->
         <div class="side-card fade-up">
-          <img src="OCGAppLogo.png" alt="OCG" class="side-card-logo">
+          <img src="OCGAppLogo.png" alt="OCG" class="side-card-logo is-app">
           <div class="side-card-name">OCG</div>
           <div class="side-card-tag" data-i18n="ocg_tag">Open Cycling Group</div>
           <p data-i18n="ocg_desc">Finding people to ride with shouldn't be harder than the ride itself. Find a group ride nearby, plan your own and ride along — now on the App Store.</p>
@@ -508,6 +510,10 @@
             <a href="https://www.instagram.com/opencyclinggroup" class="side-card-link" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
               <span>Instagram</span>
+            </a>
+            <a href="https://www.strava.com/clubs/opencyclinggroup" class="side-card-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+              <span>Strava</span>
             </a>
           </div>
         </div>
@@ -532,7 +538,7 @@
 
         <!-- Draw Master -->
         <div class="side-card fade-up">
-          <img src="DrawMasterAppLogo.png" alt="Draw Master" class="side-card-logo">
+          <img src="DrawMasterAppLogo.png" alt="Draw Master" class="side-card-logo is-app">
           <div class="side-card-name">Draw Master</div>
           <div class="side-card-tag" data-i18n="drawmaster_tag">Mobile App</div>
           <p data-i18n="drawmaster_desc">The fairest lottery draw app you'll ever find — because "I'll just pick someone" never ends well at family gatherings.</p>
@@ -550,7 +556,7 @@
 
         <!-- Tucket -->
         <div class="side-card fade-up">
-          <img src="TucketAppLogo.png" alt="Tucket" class="side-card-logo">
+          <img src="TucketAppLogo.png" alt="Tucket" class="side-card-logo is-app">
           <div class="side-card-name">Tucket</div>
           <div class="side-card-tag" data-i18n="tucket_tag">Mobile App</div>
           <p data-i18n="tucket_desc">Loyalty cards, ID card and driving licence in one pocket on your iPhone. Stored on your device only — no account, no server.</p>
